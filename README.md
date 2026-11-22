@@ -15,9 +15,6 @@ Built with Nuxt 4 and Nuxt UI, in a neo-brutalist theme. Static output, deployed
 
 ## Theme
 
-`/styleguide` is a kitchen sink of every component the site uses in the theme: tokens, type scale,
-buttons, forms, overlays, navigation, data and cards. It's excluded from search indexing.
-
 Rules the theme follows:
 
 - Square corners, 2px ink borders, and hard offset shadows on every card-like surface
