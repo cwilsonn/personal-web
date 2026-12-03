@@ -34,7 +34,7 @@ const links = {
   github: 'https://github.com/cwilsonn',
   linkedin: 'https://www.linkedin.com/in/cody-wilson-764b77191/',
   email: 'mailto:cody@codywilson.dev',
-  resume: '/files/cody-wilson-resume-2025.pdf'
+  resume: '/files/cody-wilson-resume.pdf'
 }
 </script>
 

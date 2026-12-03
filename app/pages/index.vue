@@ -32,7 +32,7 @@ const roles: Role[] = [
   {
     company: 'Echo Software',
     engagement: 'Full-time',
-    role: 'Software Engineer',
+    role: 'Senior Frontend Engineer',
     dates: '2025-07 → 2026-06',
     points: [
       'Architected a design system on Nuxt UI for a healthcare SaaS platform.',
@@ -274,7 +274,7 @@ const principles = [
             label="LinkedIn"
           />
           <UButton
-            to="/files/cody-wilson-resume-2025.pdf"
+            to="/files/cody-wilson-resume.pdf"
             target="_blank"
             color="neutral"
             variant="outline"

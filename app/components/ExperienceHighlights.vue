@@ -14,7 +14,7 @@ withDefaults(defineProps<{
   headingLevel: 'h2'
 })
 
-const resumeUrl = '/files/cody-wilson-resume-2025.pdf'
+const resumeUrl = '/files/cody-wilson-resume.pdf'
 
 const stack = ['Vue 3', 'Nuxt', 'TypeScript', 'Nuxt UI', 'Tailwind CSS', 'TanStack Query', 'Vitest', 'Keycloak']
 
