@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction" />
+
+# codywilson.dev components
+
+Live demos and docs for the components in `app/components`. Each story renders the real component
+with the site's theme: Nuxt UI, the overrides in `app/app.config.ts` and the tokens in
+`app/assets/css/main.css`. Change props and slot content from the **Controls** panel.
+
+## Design rules
+
+- Corners are square everywhere.
+- Edges are 2px ink borders. Small inline things like badges get 1px.
+- Every card-like surface gets a hard offset shadow.
+- Mono is the label voice: headers, form labels, numbers, dates and tags.
+- Signal yellow means "you're on this": the hover and keyboard highlight on anything interactive.
+  Fills never fade on hover.
+
+## Motion
+
+Everything renders in its final state by default. Play-once motion (count-ups, bars, the marquee
+traveler) only runs with JavaScript and without a reduced-motion preference. Toggle
+**Emulate prefers-reduced-motion** in your browser's dev tools to see the static version.
+
+## Accessibility
+
+The **Accessibility** panel runs axe against the current story. The site targets WCAG 2.2 AA.
+The built site is also checked with Playwright and axe (`pnpm test:a11y`).
