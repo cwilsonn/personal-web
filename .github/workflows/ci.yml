@@ -1,34 +1,72 @@
-name: ci
+# Checks on every PR and on main. Netlify builds and deploys on its own; this workflow is the gate.
+# Actions are pinned to commit SHAs (same pins as mdpm and @cw/ci). The a11y and Lighthouse steps mirror the
+# reusable workflow in @cw/ci (lib/pkg-ci); switch to calling it once cw-ci is on GitHub.
+name: CI
 
-on: push
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  ci:
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
-        node: [24]
-
+  check:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Install node
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: ${{ matrix.node }}
-          cache: pnpm
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
 
-      - name: Install dependencies
-        run: pnpm install
+      # pnpm comes from the `packageManager` field in package.json.
+      - run: corepack enable
 
-      - name: Lint
-        run: pnpm run lint
+      # With scripts: `postinstall` runs `nuxt prepare`, which lint (.nuxt/eslint.config.mjs) and typecheck need.
+      - run: pnpm install --frozen-lockfile
 
-      - name: Typecheck
-        run: pnpm run typecheck
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  # Builds the static site once, then runs the axe gate (Playwright) and Lighthouse CI budgets against it.
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm generate
+
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Accessibility (axe)
+        run: pnpm test:a11y:run
+
+      - name: Lighthouse CI
+        run: pnpm lhci
+
+      - name: Upload reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-reports
+          path: |
+            .lighthouseci/
+            node_modules/.cache/a11y/results/
+          # Both report dirs are hidden (.lighthouseci, node_modules/.cache), which upload-artifact skips by default.
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
