@@ -1,0 +1,4 @@
+<!-- Same pre-paint check as nuxt.config.ts: allow play-once motion unless reduced motion is preferred. -->
+<script>
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion-ok')
+</script>
