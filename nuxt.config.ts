@@ -63,6 +63,9 @@ export default defineNuxtConfig({
       // One variable family; the width axis does the display/body split (expanded headings, normal body).
       name: 'Archivo',
       provider: 'google',
+      // Preloaded: Google faces carry a unicode-range, which @nuxt/fonts never preloads by default. Late
+      // arrival reflows the hero wherever the fallback metrics miss (Linux, Android), failing the CLS budget.
+      preload: true,
       weights: ['400 900'],
       styles: ['normal'],
       subsets: ['latin'],
@@ -77,6 +80,7 @@ export default defineNuxtConfig({
       // Mono accent: static cuts, only the weights the theme uses.
       name: 'IBM Plex Mono',
       provider: 'google',
+      preload: true,
       weights: [400, 500, 600],
       styles: ['normal'],
       subsets: ['latin']
